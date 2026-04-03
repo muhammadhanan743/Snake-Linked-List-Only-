@@ -1,0 +1,68 @@
+#include <iostream>
+using namespace std;
+
+struct Node {
+    int x, y;
+    Node* next;
+};
+
+// Add Head
+void addHead(Node*& head, int x, int y) {
+    Node* n = new Node{x, y, head};
+    head = n;
+}
+
+// Remove Tail
+void removeTail(Node*& head) {
+    if (head == NULL || head->next == NULL) return;
+
+    Node* temp = head;
+    while (temp->next->next != NULL)
+        temp = temp->next;
+
+    delete temp->next;
+    temp->next = NULL;
+}
+
+// Collision
+bool collision(Node* head, int x, int y) {
+    while (head != NULL) {
+        if (head->x == x && head->y == y)
+            return true;
+        head = head->next;
+    }
+    return false;
+}
+
+// Print
+void print(Node* head) {
+    while (head != NULL) {
+        cout << "(" << head->x << "," << head->y << ") ";
+        head = head->next;
+    }
+    cout << endl;
+}
+
+// MAIN
+int main() {
+    Node* snake = NULL;
+
+    addHead(snake, 0, 0);
+    addHead(snake, 1, 0);
+
+    print(snake);
+
+    // move
+    int nx = 2, ny = 0;
+
+    if (collision(snake, nx, ny))
+        cout << "Collision!\n";
+    else {
+        addHead(snake, nx, ny);
+        removeTail(snake);
+    }
+
+    print(snake);
+
+    return 0;
+}
